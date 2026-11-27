@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#09070b">
+
+    <title>YourMusic — Твоя музыка</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Подключение Telegram Mini Apps -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- ШАПКА -->
+    <header class="header">
+        <div class="logo">YourMusic<span>.</span></div>
+
+        <button class="profile-button" data-view="profile" aria-label="Профиль">
+            <svg viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/>
+                <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"
+                      stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round"/>
+            </svg>
+        </button>
+    </header>
+
+
+    <!-- ГЛАВНАЯ -->
+    <main>
+
+        <section class="view active" id="home-view">
+
+            <!-- ГЛАВНЫЙ БАННЕР -->
+            <section class="hero">
+
+                <div class="hero-content">
+                    <div class="hero-label">YOUR MUSIC WORLD</div>
+
+                    <h1>Твоя музыка.</h1>
+
+                    <p>Твои любимые треки всегда рядом.</p>
+
+                    <button class="hero-button" data-view="search">
+                        Найти музыку
+                        <span>→</span>
+                    </button>
+                </div>
+
+                <div class="hero-decoration" aria-hidden="true">
+                    ♫
+                    <span>♡</span>
+                    ♪
+                </div>
+
+            </section>
+
+
+            <!-- ПОПУЛЯРНОЕ -->
+            <section class="popular-section">
+
+                <div class="section-heading">
+                    <h2>
+                        <span class="fire-icon">♨</span>
+                        Популярное
+                    </h2>
+
+                    <button class="text-button" data-view="search">
+                        Все <span>›</span>
+                    </button>
+                </div>
+
+                <div class="tracks-row" id="popularTracks">
+
+                    <article class="track-card" data-track-id="1">
+                        <div class="track-cover cover-one">
+                            <span>♫</span>
+                        </div>
+                        <h3>Плохая девочка</h3>
+                        <p>INSTASAMKA</p>
+                    </article>
+
+                    <article class="track-card" data-track-id="2">
+                        <div class="track-cover cover-two">
+                            <span>♡</span>
+                        </div>
+                        <h3>heartless</h3>
+                        <p>MACAN</p>
+                    </article>
+
+                    <article class="track-card" data-track-id="3">
+                        <div class="track-cover cover-three">
+                            <span>♪</span>
+                        </div>
+                        <h3>Быть собой</h3>
+                        <p>НИКТО НЕ ВЕЧЕН</p>
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- РЕКОМЕНДАЦИИ -->
+            <section class="recommendations">
+                <div class="section-heading">
+                    <h2>Для тебя</h2>
+                </div>
+
+                <div class="recommendation-card">
+                    <div class="recommendation-icon">♫</div>
+
+                    <div>
+                        <h3>Твоя музыкальная атмосфера</h3>
+                        <p>Открывай новые композиции</p>
+                    </div>
+                </div>
+            </section>
+
+        </section>
+
+
+        <!-- ПОИСК -->
+        <section class="view" id="search-view">
+
+            <div class="page-heading">
+                <h1>Поиск</h1>
+                <p>Найди музыку под своё настроение.</p>
+            </div>
+
+            <div class="search-box">
+                <span>⌕</span>
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Название песни или исполнитель..."
+                    autocomplete="off"
+                >
+            </div>
+
+            <div class="section-heading">
+                <h2>Результаты</h2>
+            </div>
+
+            <div id="searchResults" class="track-list">
+                <p class="empty-message">
+                    Введи название композиции для поиска.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- ИЗБРАННОЕ -->
+        <section class="view" id="favorites-view">
+
+            <div class="page-heading">
+                <h1>Избранное</h1>
+                <p>Треки, которые тебе нравятся.</p>
+            </div>
+
+            <div id="favoritesList" class="track-list">
+                <p class="empty-message">
+                    Здесь появится твоя любимая музыка.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- ПЛЕЙЛИСТЫ -->
+        <section class="view" id="playlists-view">
+
+            <div class="page-heading">
+                <h1>Плейлисты</h1>
+                <p>Твои собственные музыкальные подборки.</p>
+            </div>
+
+            <button class="create-playlist-button" id="createPlaylist">
+                <span>＋</span>
+                Создать плейлист
+            </button>
+
+            <div id="playlistsList" class="playlists-grid">
+                <p class="empty-message">
+                    Пока у тебя нет плейлистов.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- ПРОФИЛЬ -->
+        <section class="view" id="profile-view">
+
+            <div class="page-heading">
+                <h1>Профиль</h1>
+                <p>Твой музыкальный мир.</p>
+            </div>
+
+            <div class="profile-card">
+                <div class="profile-avatar">♫</div>
+
+                <h2 id="profileName">Мой профиль</h2>
+                <p>YourMusic member</p>
+            </div>
+
+            <div class="profile-info">
+                <div class="profile-info-item">
+                    <span>Избранные треки</span>
+                    <strong id="favoriteCount">0</strong>
+                </div>
+
+                <div class="profile-info-item">
+                    <span>Мои плейлисты</span>
+                    <strong id="playlistCount">0</strong>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- МИНИ-ПЛЕЕР -->
+    <section class="music-player" id="musicPlayer">
+
+        <div class="player-cover cover-four" id="playerCover">
+            ♫
+        </div>
+
+        <div class="player-info">
+            <h3 id="playerTitle">Заберу</h3>
+            <p id="playerArtist">Toxi$</p>
+
+            <div class="progress-container">
+                <span id="currentTime">0:00</span>
+
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+
+                <span id="duration">3:15</span>
+            </div>
+        </div>
+
+        <button class="play-button" id="playToggle" aria-label="Воспроизвести">
+            ▶
+        </button>
+
+    </section>
+
+
+    <!-- НИЖНЯЯ НАВИГАЦИЯ -->
+    <nav class="bottom-nav">
+
+        <button class="nav-item active" data-view="home">
+            <span class="nav-icon">⌂</span>
+            <span>Главная</span>
+        </button>
+
+        <button class="nav-item" data-view="search">
+            <span class="nav-icon">⌕</span>
+            <span>Поиск</span>
+        </button>
+
+        <button class="nav-item" data-view="favorites">
+            <span class="nav-icon">♡</span>
+            <span>Избранное</span>
+        </button>
+
+        <button class="nav-item" data-view="playlists">
+            <span class="nav-icon">♫</span>
+            <span>Плейлисты</span>
+        </button>
+
+        <button class="nav-item" data-view="profile">
+            <span class="nav-icon">♙</span>
+            <span>Профиль</span>
+        </button>
+
+    </nav>
+
+</div>
+
+</body>
+</html>
