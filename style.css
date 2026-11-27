@@ -1,19 +1,31 @@
 
-/* =================================
-   YOURMUSIC — DESIGN SYSTEM
-================================= */
+/* =========================================
+   YOURMUSIC — SOFT GLASS PREMIUM
+   BLACK / WHITE / GRAPHITE
+========================================= */
 
 :root {
-    --background: #09070b;
-    --surface: #151018;
-    --surface-light: #211923;
-    --pink: #f044a5;
-    --purple: #a94d91;
+    --background: #080808;
+    --surface: #151515;
+    --surface-light: #222222;
+
     --text: #ffffff;
-    --muted: #9c929f;
-    --border: rgba(255, 255, 255, 0.07);
-    --gradient: linear-gradient(135deg, #f044a5, #a94d91);
+    --muted: #a0a0a0;
+    --border: rgba(255,255,255,0.10);
+
+    --pink: #ffffff;
+    --purple: #bdbdbd;
+    --gradient: linear-gradient(135deg, #ffffff, #bdbdbd);
+
+    --dynamic-primary-rgb: 255,255,255;
+    --dynamic-secondary-rgb: 150,150,150;
+
+    --glass: rgba(255,255,255,0.055);
+    --glass-border: rgba(255,255,255,0.12);
+    --radius: 22px;
 }
+
+/* RESET */
 
 * {
     margin: 0;
@@ -30,12 +42,21 @@ html {
 body {
     min-height: 100vh;
     min-height: 100dvh;
-    background:
-        radial-gradient(ellipse at 85% 0%, rgba(169, 77, 145, 0.10), transparent 35%),
-        var(--background);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    position: relative;
+    isolation: isolate;
     overflow-x: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 50% -15%,
+            rgba(255,255,255,0.09),
+            transparent 55%
+        ),
+        linear-gradient(180deg, #101010, #070707);
+
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
 }
 
 button,
@@ -47,7 +68,64 @@ button {
     border: none;
     cursor: pointer;
     color: inherit;
+    transition: 0.25s ease;
 }
+
+button:active {
+    transform: scale(0.96);
+}
+
+/* ATMOSPHERIC BACKGROUND */
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    inset: -35%;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: 50%;
+    filter: blur(85px);
+}
+
+body::before {
+    background:
+        radial-gradient(
+            ellipse at 30% 30%,
+            rgba(255,255,255,0.07),
+            transparent 40%
+        ),
+        radial-gradient(
+            ellipse at 75% 70%,
+            rgba(130,130,130,0.07),
+            transparent 40%
+        );
+
+    animation: glowOne 26s ease-in-out infinite alternate;
+}
+
+body::after {
+    background:
+        radial-gradient(
+            ellipse at 70% 20%,
+            rgba(255,255,255,0.045),
+            transparent 38%
+        );
+
+    animation: glowTwo 32s ease-in-out infinite alternate;
+}
+
+@keyframes glowOne {
+    from { transform: translate(-2%, -2%) scale(1); }
+    to { transform: translate(3%, 4%) scale(1.12); }
+}
+
+@keyframes glowTwo {
+    from { transform: translate(2%, 3%) scale(1); }
+    to { transform: translate(-3%, -2%) scale(1.1); }
+}
+
+/* APP LAYOUT */
 
 .app {
     width: 100%;
@@ -57,11 +135,14 @@ button {
     margin: 0 auto;
     padding-bottom: calc(145px + env(safe-area-inset-bottom));
     position: relative;
+    z-index: 1;
 }
 
-/* =================================
-   HEADER
-================================= */
+main {
+    padding: 0 20px;
+}
+
+/* HEADER */
 
 .header {
     height: 68px;
@@ -75,21 +156,27 @@ button {
     font-size: 25px;
     font-weight: 850;
     letter-spacing: -1.3px;
+    color: #ffffff;
 }
 
 .logo span {
-    color: var(--pink);
+    color: #ffffff;
 }
 
 .profile-button {
     width: 42px;
     height: 42px;
     border-radius: 15px;
-    background: var(--surface-light);
-    border: 1px solid var(--border);
+
+    background: rgba(255,255,255,0.07);
+    border: 1px solid var(--glass-border);
+
     display: grid;
     place-items: center;
-    color: #e8dce8;
+    color: #ffffff;
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
 }
 
 .profile-button svg {
@@ -97,17 +184,11 @@ button {
     height: 22px;
 }
 
-/* =================================
-   MAIN CONTENT
-================================= */
-
-main {
-    padding: 0 20px;
-}
+/* PAGES */
 
 .view {
     display: none;
-    animation: viewAppear 0.25s ease;
+    animation: viewAppear 0.35s ease;
 }
 
 .view.active {
@@ -117,31 +198,50 @@ main {
 @keyframes viewAppear {
     from {
         opacity: 0;
-        transform: translateY(7px);
+        transform: translateY(8px);
     }
-
     to {
         opacity: 1;
         transform: translateY(0);
     }
 }
 
-/* =================================
-   HERO BANNER
-================================= */
+/* HERO */
 
 .hero {
     min-height: 235px;
     padding: 27px 22px;
-    border-radius: 25px;
+    border-radius: 26px;
+
     position: relative;
     overflow: hidden;
-    background:
-        radial-gradient(circle at 85% 20%, rgba(255, 129, 199, 0.35), transparent 35%),
-        linear-gradient(120deg, #3e1537, #211029 55%, #35102f);
-    border: 1px solid rgba(255, 129, 199, 0.16);
+
     display: flex;
     align-items: center;
+
+    background:
+        radial-gradient(
+            circle at 85% 20%,
+            rgba(255,255,255,0.13),
+            transparent 38%
+        ),
+        linear-gradient(
+            125deg,
+            #303030,
+            #191919 55%,
+            #101010
+        );
+
+    border: 1px solid rgba(255,255,255,0.16);
+
+    box-shadow:
+        0 22px 55px rgba(0,0,0,0.35),
+        inset 0 1px 0 rgba(255,255,255,0.15);
+
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+
+    transition: transform 0.35s ease;
 }
 
 .hero-content {
@@ -151,7 +251,7 @@ main {
 }
 
 .hero-label {
-    color: #ff9bd1;
+    color: #c5c5c5;
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 2px;
@@ -166,7 +266,7 @@ main {
 }
 
 .hero p {
-    color: #d7bbd2;
+    color: #c0c0c0;
     font-size: 12px;
     line-height: 1.5;
     margin-top: 9px;
@@ -174,13 +274,20 @@ main {
 
 .hero-button {
     margin-top: 19px;
-    padding: 12px 17px;
-    border-radius: 13px;
-    background: var(--gradient);
-    color: white;
+    padding: 12px 19px;
+    border-radius: 999px;
+
+    background: #ffffff;
+    color: #080808;
+
     font-size: 12px;
     font-weight: 750;
-    box-shadow: 0 5px 25px rgba(240, 68, 165, 0.28);
+
+    box-shadow: 0 7px 25px rgba(255,255,255,0.12);
+}
+
+.hero-button:hover {
+    background: #dedede;
 }
 
 .hero-button span {
@@ -194,12 +301,15 @@ main {
     top: 20px;
     width: 42%;
     height: 100%;
+
     display: grid;
     place-items: center;
+
     font-size: 115px;
-    color: rgba(255, 153, 212, 0.22);
+    color: rgba(255,255,255,0.12);
+
     transform: rotate(-15deg);
-    text-shadow: 0 0 35px rgba(255, 77, 174, 0.35);
+    text-shadow: 0 0 35px rgba(255,255,255,0.12);
 }
 
 .hero-decoration span {
@@ -207,12 +317,10 @@ main {
     right: 24px;
     top: 5px;
     font-size: 45px;
-    color: rgba(255, 174, 222, 0.5);
+    color: rgba(255,255,255,0.25);
 }
 
-/* =================================
-   SECTION HEADINGS
-================================= */
+/* SECTION HEADINGS */
 
 .popular-section,
 .recommendations {
@@ -233,13 +341,13 @@ main {
 }
 
 .fire-icon {
-    color: var(--pink);
+    color: #ffffff;
     margin-right: 5px;
 }
 
 .text-button {
     background: none;
-    color: var(--pink);
+    color: #d0d0d0;
     font-size: 12px;
     font-weight: 700;
 }
@@ -249,15 +357,13 @@ main {
     margin-left: 3px;
 }
 
-/* =================================
-   POPULAR TRACKS
-================================= */
+/* TRACK CARDS */
 
 .tracks-row {
     display: flex;
-    gap: 14px;
+    gap: 16px;
     overflow-x: auto;
-    padding-bottom: 8px;
+    padding: 12px 3px 22px;
     scrollbar-width: none;
 }
 
@@ -266,83 +372,171 @@ main {
 }
 
 .track-card {
-    flex: 0 0 125px;
+    position: relative;
+    flex: 0 0 145px;
     min-width: 0;
+    padding: 9px;
+
+    overflow: hidden;
     cursor: pointer;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,0.10),
+            rgba(255,255,255,0.025)
+        );
+
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 21px;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.10),
+        0 12px 30px rgba(0,0,0,0.30);
+
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+
+    transition: 0.35s ease;
+}
+
+.track-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255,255,255,0.28);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.17),
+        0 18px 38px rgba(0,0,0,0.45);
 }
 
 .track-cover {
-    width: 125px;
-    height: 125px;
-    border-radius: 18px;
-    display: grid;
-    place-items: center;
-    font-size: 49px;
-    margin-bottom: 10px;
     position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
     overflow: hidden;
-    box-shadow: inset 0 0 25px rgba(255,255,255,0.06);
+    border-radius: 15px;
+
+    border: 1px solid rgba(255,255,255,0.15);
+
+    box-shadow:
+        0 8px 22px rgba(0,0,0,0.3),
+        inset 0 1px 0 rgba(255,255,255,0.15);
+
+    transition: transform 0.35s ease;
 }
 
-.cover-one {
-    background: linear-gradient(145deg, #ec519e, #622052);
-}
+.track-cover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
 
-.cover-two {
-    background: linear-gradient(145deg, #47347c, #17132d);
-}
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,0.23),
+            transparent 42%,
+            rgba(0,0,0,0.28)
+        );
 
-.cover-three {
-    background: linear-gradient(145deg, #b45b79, #302034);
-}
-
-.cover-four {
-    background: linear-gradient(145deg, #6c2d69, #241229);
+    pointer-events: none;
 }
 
 .track-cover span {
-    color: rgba(255,255,255,0.82);
-    text-shadow: 0 3px 20px rgba(0,0,0,0.3);
+    position: relative;
+    z-index: 1;
+
+    color: rgba(255,255,255,0.9);
+    font-size: 55px;
+    font-weight: 300;
+
+    text-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+
+/* MONOCHROME COVER ART */
+
+.cover-one {
+    background:
+        radial-gradient(circle at 70% 25%, #777, transparent 38%),
+        linear-gradient(145deg, #444444, #101010);
+}
+
+.cover-two {
+    background:
+        radial-gradient(circle at 30% 30%, #888, transparent 38%),
+        linear-gradient(145deg, #383838, #080808);
+}
+
+.cover-three {
+    background:
+        radial-gradient(circle at 65% 35%, #777, transparent 40%),
+        linear-gradient(145deg, #505050, #111111);
+}
+
+.cover-four {
+    background:
+        radial-gradient(circle at 35% 35%, #777, transparent 38%),
+        linear-gradient(145deg, #393939, #090909);
 }
 
 .track-card h3 {
-    font-size: 12px;
+    margin: 11px 2px 5px;
+    color: #ffffff;
+
+    font-size: 13px;
     font-weight: 750;
+    line-height: 1.35;
+
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
 }
 
 .track-card p {
-    font-size: 10px;
-    color: var(--muted);
-    margin-top: 5px;
+    margin: 0 2px 4px;
+    color: #a0a0a0;
+    font-size: 11px;
 }
 
-/* =================================
-   RECOMMENDATIONS
-================================= */
+/* RECOMMENDATIONS */
 
 .recommendation-card {
     min-height: 75px;
     display: flex;
     align-items: center;
     gap: 15px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 18px;
+
     padding: 14px;
+    border-radius: 19px;
+
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+
+    box-shadow:
+        0 12px 30px rgba(0,0,0,0.2),
+        inset 0 1px 0 rgba(255,255,255,0.08);
+
+    transition: 0.3s ease;
 }
 
 .recommendation-icon {
     width: 45px;
     height: 45px;
     border-radius: 14px;
+
     display: grid;
     place-items: center;
+
     font-size: 23px;
-    background: rgba(240,68,165,0.14);
-    color: var(--pink);
+    background: rgba(255,255,255,0.10);
+    color: #ffffff;
 }
 
 .recommendation-card h3 {
@@ -356,9 +550,7 @@ main {
     color: var(--muted);
 }
 
-/* =================================
-   OTHER PAGES
-================================= */
+/* OTHER PAGES */
 
 .page-heading {
     padding: 24px 0;
@@ -376,21 +568,35 @@ main {
     margin-top: 7px;
 }
 
+/* SEARCH */
+
 .search-box {
     height: 53px;
     display: flex;
     align-items: center;
     gap: 12px;
+
     padding: 0 16px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 16px;
     margin-bottom: 25px;
+
+    background: rgba(255,255,255,0.055);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    transition: 0.3s ease;
+}
+
+.search-box:focus-within {
+    border-color: rgba(255,255,255,0.38);
+    box-shadow: 0 0 20px rgba(255,255,255,0.06);
 }
 
 .search-box span {
     font-size: 25px;
-    color: var(--pink);
+    color: #ffffff;
 }
 
 .search-box input {
@@ -403,12 +609,10 @@ main {
 }
 
 .search-box input::placeholder {
-    color: #827786;
+    color: #858585;
 }
 
-/* =================================
-   TRACK LIST
-================================= */
+/* TRACK LIST */
 
 .track-list {
     display: flex;
@@ -419,30 +623,36 @@ main {
 .empty-message {
     padding: 25px 15px;
     text-align: center;
+
     color: var(--muted);
-    background: var(--surface);
+    background: var(--glass);
     border: 1px solid var(--border);
     border-radius: 16px;
+
     font-size: 12px;
     line-height: 1.6;
 }
 
-/* =================================
-   PLAYLISTS
-================================= */
+/* PLAYLISTS */
 
 .create-playlist-button {
     width: 100%;
     min-height: 53px;
     padding: 12px 16px;
+
     display: flex;
     align-items: center;
     gap: 12px;
+
     border-radius: 16px;
-    color: white;
-    background: var(--gradient);
+
+    color: #080808;
+    background: #ffffff;
+
     font-size: 13px;
     font-weight: 750;
+
+    box-shadow: 0 10px 28px rgba(255,255,255,0.08);
 }
 
 .create-playlist-button span {
@@ -453,29 +663,46 @@ main {
     margin-top: 20px;
 }
 
-/* =================================
-   PROFILE
-================================= */
+/* PROFILE */
 
 .profile-card {
     margin-top: 5px;
     padding: 28px 15px;
     text-align: center;
+
     border-radius: 22px;
-    background: linear-gradient(145deg, #29142b, #151018);
-    border: 1px solid var(--border);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,0.10),
+            rgba(255,255,255,0.025)
+        );
+
+    border: 1px solid var(--glass-border);
+
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
 }
 
 .profile-avatar {
     width: 76px;
     height: 76px;
     margin: 0 auto 13px;
+
     display: grid;
     place-items: center;
+
     border-radius: 25px;
-    background: var(--gradient);
+    background: linear-gradient(145deg, #555555, #181818);
+
     font-size: 36px;
-    box-shadow: 0 0 30px rgba(240,68,165,0.2);
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,0.3),
+        inset 0 1px 0 rgba(255,255,255,0.2);
 }
 
 .profile-card h2 {
@@ -491,7 +718,8 @@ main {
 .profile-info {
     margin-top: 20px;
     padding: 5px 15px;
-    background: var(--surface);
+
+    background: var(--glass);
     border: 1px solid var(--border);
     border-radius: 17px;
 }
@@ -500,6 +728,7 @@ main {
     display: flex;
     align-items: center;
     justify-content: space-between;
+
     padding: 15px 0;
     border-bottom: 1px solid var(--border);
     font-size: 12px;
@@ -514,40 +743,51 @@ main {
 }
 
 .profile-info-item strong {
-    color: var(--pink);
+    color: #ffffff;
 }
 
-/* =================================
-   MUSIC PLAYER
-================================= */
+/* MUSIC PLAYER */
 
 .music-player {
     position: fixed;
     z-index: 20;
+
     bottom: calc(75px + env(safe-area-inset-bottom));
     left: 50%;
     transform: translateX(-50%);
+
     width: calc(100% - 24px);
     max-width: 576px;
     min-height: 76px;
+
     display: flex;
     align-items: center;
     gap: 12px;
+
     padding: 10px 12px;
-    background: rgba(29, 21, 31, 0.96);
-    border: 1px solid rgba(240,68,165,0.2);
-    border-radius: 18px;
-    backdrop-filter: blur(20px);
-    box-shadow: 0 8px 35px rgba(0,0,0,0.45);
+
+    background: rgba(32,32,32,0.88);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 19px;
+
+    backdrop-filter: blur(28px);
+    -webkit-backdrop-filter: blur(28px);
+
+    box-shadow:
+        0 15px 40px rgba(0,0,0,0.4),
+        inset 0 1px 0 rgba(255,255,255,0.09);
 }
 
 .player-cover {
     flex: 0 0 48px;
     width: 48px;
     height: 48px;
+
     display: grid;
     place-items: center;
+
     border-radius: 12px;
+    background: linear-gradient(145deg, #555555, #151515);
     font-size: 23px;
 }
 
@@ -559,6 +799,7 @@ main {
 .player-info h3 {
     font-size: 12px;
     font-weight: 750;
+
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -574,6 +815,7 @@ main {
     display: flex;
     align-items: center;
     gap: 6px;
+
     margin-top: 8px;
     font-size: 8px;
     color: var(--muted);
@@ -582,7 +824,8 @@ main {
 .progress-track {
     height: 3px;
     flex: 1;
-    background: #574958;
+
+    background: #555555;
     border-radius: 5px;
     overflow: hidden;
 }
@@ -590,7 +833,8 @@ main {
 .progress-fill {
     height: 100%;
     width: 0%;
-    background: var(--pink);
+
+    background: #ffffff;
     border-radius: 5px;
 }
 
@@ -598,52 +842,69 @@ main {
     flex: 0 0 38px;
     width: 38px;
     height: 38px;
+
     border-radius: 50%;
+
     display: grid;
     place-items: center;
-    background: var(--gradient);
-    color: white;
+
+    background: #ffffff;
+    color: #080808;
+
     font-size: 13px;
     padding-left: 2px;
-    box-shadow: 0 0 15px rgba(240,68,165,0.2);
+
+    box-shadow: 0 0 18px rgba(255,255,255,0.13);
 }
 
-/* =================================
-   BOTTOM NAVIGATION
-================================= */
+/* BOTTOM NAVIGATION */
 
 .bottom-nav {
     position: fixed;
     z-index: 21;
+
     bottom: 0;
     left: 50%;
     transform: translateX(-50%);
+
     width: 100%;
     max-width: 600px;
+
     min-height: calc(66px + env(safe-area-inset-bottom));
     padding: 8px 5px calc(8px + env(safe-area-inset-bottom));
+
     display: flex;
     align-items: center;
     justify-content: space-around;
-    background: rgba(13, 10, 15, 0.98);
+
+    background: rgba(12,12,12,0.86);
     border-top: 1px solid var(--border);
-    backdrop-filter: blur(20px);
+
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+
+    box-shadow: 0 -12px 35px rgba(0,0,0,0.25);
 }
 
 .nav-item {
     flex: 1;
     min-width: 0;
+
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 4px;
+
     padding: 5px 0;
+
     background: transparent;
-    color: #807584;
+    color: #858585;
+
     font-size: 9px;
     white-space: nowrap;
-    transition: color 0.2s ease;
+
+    transition: color 0.25s ease;
 }
 
 .nav-icon {
@@ -652,16 +913,35 @@ main {
 }
 
 .nav-item.active {
-    color: var(--pink);
+    color: #ffffff;
 }
 
 .nav-item.active .nav-icon {
-    text-shadow: 0 0 15px rgba(240,68,165,0.6);
+    filter: drop-shadow(0 0 7px rgba(255,255,255,0.3));
 }
 
-/* =================================
-   RESPONSIVE DESIGN
-================================= */
+/* HOVER EFFECTS */
+
+@media (hover: hover) {
+    .hero:hover {
+        transform: translateY(-3px);
+    }
+
+    .track-card:hover .track-cover {
+        transform: scale(1.035);
+    }
+
+    .recommendation-card:hover {
+        transform: translateY(-3px);
+        border-color: rgba(255,255,255,0.25);
+    }
+
+    .profile-button:hover {
+        background: rgba(255,255,255,0.13);
+    }
+}
+
+/* MOBILE */
 
 @media (max-width: 360px) {
     main {
@@ -679,12 +959,7 @@ main {
     }
 
     .track-card {
-        flex-basis: 110px;
-    }
-
-    .track-cover {
-        width: 110px;
-        height: 110px;
+        flex-basis: 125px;
     }
 
     .nav-item {
@@ -695,6 +970,8 @@ main {
         font-size: 20px;
     }
 }
+
+/* REDUCED MOTION */
 
 @media (prefers-reduced-motion: reduce) {
     *,
